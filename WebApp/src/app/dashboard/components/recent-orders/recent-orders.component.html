@@ -1,0 +1,134 @@
+
+<section class="orders-card">
+
+  <div class="orders-header">
+
+    <div>
+      <h3>Recent Orders</h3>
+      <p>Keep track of your latest customer orders.</p>
+    </div>
+
+    <button
+      type="button"
+      class="view-all-button"
+      (click)="viewAllOrders()"
+    >
+      View All Orders
+      <span>→</span>
+    </button>
+
+  </div>
+
+  <div class="orders-toolbar">
+
+    <div class="orders-count">
+      Showing <strong>{{ filteredOrders.length }}</strong> orders
+    </div>
+
+    <div class="order-filters">
+      <button
+        *ngFor="let filter of filters"
+        type="button"
+        [class.active]="selectedFilter === filter"
+        (click)="changeFilter(filter)"
+      >
+        {{ filter }}
+      </button>
+    </div>
+
+  </div>
+
+  <div class="table-wrapper">
+
+    <table class="orders-table">
+
+      <thead>
+        <tr>
+          <th>ORDER ID</th>
+          <th>CUSTOMER</th>
+          <th>PRODUCT</th>
+          <th>DATE</th>
+          <th>AMOUNT</th>
+          <th>STATUS</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let order of filteredOrders">
+
+          <td>
+            <span class="order-id">{{ order.orderId }}</span>
+          </td>
+
+          <td>
+            <div class="customer-info">
+
+              <div
+                class="customer-avatar"
+                [ngClass]="order.avatarClass"
+              >
+                {{ order.initials }}
+              </div>
+
+              <div class="customer-details">
+                <strong>{{ order.customer }}</strong>
+                <span>{{ order.email }}</span>
+              </div>
+
+            </div>
+          </td>
+
+          <td>
+            <span class="product-name">{{ order.product }}</span>
+          </td>
+
+          <td>
+            <span class="order-date">{{ order.date }}</span>
+          </td>
+
+          <td>
+            <strong class="order-amount">{{ order.amount }}</strong>
+          </td>
+
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="order.status.toLowerCase()"
+            >
+              <span class="status-dot"></span>
+              {{ order.status }}
+            </span>
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class="more-button"
+              [attr.aria-label]="'More options for ' + order.orderId"
+            >
+              •••
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredOrders.length === 0">
+          <td colspan="7" class="empty-state">
+            No orders found for this status.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div class="orders-footer">
+    <span>Showing {{ filteredOrders.length }} of {{ orders.length }} demo orders</span>
+    <span class="footer-note">Updated just now</span>
+  </div>
+
+</section>

@@ -1,0 +1,49 @@
+
+<section class="filters-container">
+
+  <div class="filter-heading">
+    <div>
+      <h3>Performance Overview</h3>
+      <p>Monitor your business performance and key metrics.</p>
+    </div>
+
+    <div class="filter-actions">
+
+      <div class="date-filter">
+        <span class="calendar-icon">▦</span>
+
+        <select
+          [value]="selectedDateRange"
+          (change)="onPeriodChange($any($event.target).value)"
+          aria-label="Select date range"
+        >
+          <option
+            *ngFor="let period of periods"
+            [value]="period.value"
+          >
+            {{ period.label }}
+          </option>
+        </select>
+
+        <span class="dropdown-icon">⌄</span>
+      </div>
+
+      <button
+        type="button"
+        class="export-button"
+        (click)="exportReport()"
+      >
+        <span>↓</span>
+        Export Report
+      </button>
+
+    </div>
+  </div>
+
+  <div class="filter-summary">
+    <span class="status-dot"></span>
+    Showing performance for:
+    <strong>{{ selectedPeriod }}</strong>
+  </div>
+
+</section>

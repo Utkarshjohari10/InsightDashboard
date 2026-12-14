@@ -1,0 +1,25 @@
+
+<div class="stat-card">
+
+  <div class="card-top">
+    <div class="card-title">{{ title }}</div>
+
+    <div class="card-icon" [ngClass]="iconClass">
+      {{ icon }}
+    </div>
+  </div>
+
+  <div class="card-value">{{ value }}</div>
+
+  <div class="card-bottom">
+    <div class="trend" [class.negative]="trend === 'down'">
+      <span class="trend-arrow">
+        {{ trend === 'up' ? '↑' : '↓' }}
+      </span>
+      <strong>{{ change }}</strong>
+    </div>
+
+    <span class="card-description">{{ description }}</span>
+  </div>
+
+</div>

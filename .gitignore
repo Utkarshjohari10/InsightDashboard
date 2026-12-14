@@ -1,0 +1,32 @@
+
+# .NET build files
+**/bin/
+**/obj/
+
+# .NET user-specific files
+**/appsettings.Development.json
+**/secrets.json
+
+# Angular dependencies and build output
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

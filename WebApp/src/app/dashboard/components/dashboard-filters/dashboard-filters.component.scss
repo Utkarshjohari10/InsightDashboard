@@ -1,0 +1,143 @@
+
+:host {
+  display: block;
+}
+
+.filters-container {
+  width: 100%;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  h3 {
+    margin: 0 0 7px;
+    color: #202c40;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #929bad;
+    font-size: 12px;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 39px;
+  padding: 0 12px;
+  border: 1px solid #e5e9f0;
+  border-radius: 8px;
+  background: #ffffff;
+
+  .calendar-icon {
+    color: #6c7c92;
+    font-size: 17px;
+  }
+
+  select {
+    max-width: 130px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #435168;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .dropdown-icon {
+    color: #8995a7;
+    font-size: 14px;
+  }
+}
+
+.export-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 39px;
+  padding: 0 14px;
+  border: 1px solid #dce5ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #35465e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #26b9c8;
+    color: #159aaa;
+    background: #f2fcfd;
+  }
+
+  span {
+    font-size: 17px;
+  }
+}
+
+.filter-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: #929bad;
+  font-size: 11px;
+
+  strong {
+    color: #536078;
+    font-weight: 600;
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #24b99a;
+}
+
+@media (max-width: 700px) {
+  .filter-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .date-filter {
+    flex: 1;
+  }
+
+  .export-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .filter-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
