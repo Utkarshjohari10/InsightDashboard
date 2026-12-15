@@ -1,0 +1,64 @@
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <div class="breadcrumb">
+      <span>Workspace</span>
+      <span class="breadcrumb-divider">/</span>
+      <strong>Overview</strong>
+    </div>
+
+    <h2>Business Overview</h2>
+  </div>
+
+  <div class="topbar-right">
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="text"
+        placeholder="Search anything..."
+        [value]="searchQuery"
+        (input)="searchQuery = $any($event.target).value"
+        (keyup.enter)="onSearch()"
+      />
+
+      <span class="search-shortcut">⌘ K</span>
+    </div>
+
+    <button
+      type="button"
+      class="icon-button help-button"
+      aria-label="Help"
+      (click)="onHelpClick()"
+    >
+      ?
+    </button>
+
+    <button
+      type="button"
+      class="icon-button notification-button"
+      aria-label="Notifications"
+      (click)="onNotificationsClick()"
+    >
+      ♧
+      <span class="notification-dot"></span>
+    </button>
+
+    <div class="topbar-divider"></div>
+
+    <div class="topbar-user">
+      <div class="user-avatar">UJ</div>
+
+      <div class="user-details">
+        <strong>Utkarsh Johari</strong>
+        <span>Administrator</span>
+      </div>
+
+      <span class="user-dropdown">⌄</span>
+    </div>
+
+  </div>
+
+</header>

@@ -1,0 +1,83 @@
+
+<section class="category-card">
+
+  <div class="category-header">
+    <div>
+      <h3>Sales by Category</h3>
+      <p>Category-wise performance breakdown</p>
+    </div>
+
+    <button class="more-button" type="button" aria-label="More options">
+      •••
+    </button>
+  </div>
+
+  <div class="category-summary">
+    <div>
+      <span class="summary-label">Total Revenue</span>
+      <h2>{{ totalRevenue }}</h2>
+    </div>
+
+    <div class="view-toggle">
+      <button
+        type="button"
+        [class.active]="selectedView === 'revenue'"
+        (click)="changeView('revenue')"
+      >
+        Revenue
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedView === 'orders'"
+        (click)="changeView('orders')"
+      >
+        Orders
+      </button>
+    </div>
+  </div>
+
+  <div class="category-list">
+
+    <div class="category-item" *ngFor="let category of categories">
+
+      <div class="category-info">
+        <div class="category-name">
+          <span class="category-dot" [ngClass]="category.colorClass"></span>
+          <strong>{{ category.name }}</strong>
+        </div>
+
+        <div class="category-metric">
+          <strong>
+            {{ selectedView === 'revenue' ? category.revenue : category.orders }}
+            <ng-container *ngIf="selectedView === 'orders'"> orders</ng-container>
+          </strong>
+
+          <span>
+            {{ selectedView === 'revenue'
+              ? category.percentage + '%'
+              : (category.orders / 1284 * 100 | number:'1.0-1') + '%' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [ngClass]="category.colorClass"
+          [style.width.%]="selectedView === 'revenue'
+            ? category.percentage
+            : category.orders / 1284 * 100"
+        ></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="category-footer">
+    <span class="footer-indicator"></span>
+    <span>Showing all product categories</span>
+  </div>
+
+</section>

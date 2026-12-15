@@ -1,0 +1,69 @@
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">I</div>
+    <div class="brand-info">
+      <h2>Insight<span>Flow</span></h2>
+      <p>BUSINESS INTELLIGENCE</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="workspace-avatar">A</div>
+    <div class="workspace-info">
+      <span>Workspace</span>
+      <strong>Acme Corporation</strong>
+    </div>
+    <span class="workspace-arrow">⌄</span>
+  </div>
+
+  <nav class="navigation">
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <a
+      *ngFor="let item of mainNavigation; let first = first"
+      [href]="item.route"
+      class="nav-item"
+      [class.active]="first"
+    >
+      <span class="nav-icon">{{ item.icon }}</span>
+      <span>{{ item.label }}</span>
+      <span class="active-indicator" *ngIf="first"></span>
+    </a>
+
+    <p class="nav-heading general-heading">GENERAL</p>
+
+    <a
+      *ngFor="let item of generalNavigation"
+      [href]="item.route"
+      class="nav-item"
+    >
+      <span class="nav-icon">{{ item.icon }}</span>
+      <span>{{ item.label }}</span>
+    </a>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div class="upgrade-card">
+      <div class="upgrade-icon">✦</div>
+      <h3>Unlock Insights</h3>
+      <p>Get more from your business data with advanced analytics.</p>
+      <button type="button">Explore Features <span>→</span></button>
+    </div>
+
+    <div class="profile">
+      <div class="profile-avatar">UJ</div>
+      <div class="profile-info">
+        <strong>Utkarsh Johari</strong>
+        <span>Administrator</span>
+      </div>
+      <span class="profile-menu">•••</span>
+    </div>
+
+  </div>
+
+</aside>

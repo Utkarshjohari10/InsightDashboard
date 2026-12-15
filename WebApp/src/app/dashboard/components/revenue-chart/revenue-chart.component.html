@@ -1,0 +1,111 @@
+
+<section class="revenue-card">
+
+  <div class="chart-header">
+
+    <div>
+      <h3>Revenue Overview</h3>
+      <p>Track your revenue performance over time.</p>
+    </div>
+
+    <div class="period-selector">
+      <button
+        *ngFor="let period of periods"
+        type="button"
+        [class.active]="selectedPeriod === period.value"
+        (click)="selectPeriod(period.value)"
+      >
+        {{ period.label }}
+      </button>
+    </div>
+
+  </div>
+
+  <div class="revenue-summary">
+    <div class="revenue-value">
+      <h2>{{ currentData.revenue }}</h2>
+      <span class="growth-indicator">
+        ↑ {{ currentData.growth }}
+      </span>
+    </div>
+
+    <span class="comparison-text">Compared to previous period</span>
+  </div>
+
+  <div class="chart-container">
+
+    <div class="y-axis">
+      <span>₹10L</span>
+      <span>₹7.5L</span>
+      <span>₹5L</span>
+      <span>₹2.5L</span>
+      <span>₹0</span>
+    </div>
+
+    <div class="chart-area">
+
+      <svg
+        viewBox="0 0 600 200"
+        preserveAspectRatio="none"
+        class="revenue-svg"
+        role="img"
+        aria-label="Illustrative revenue and order trends"
+      >
+
+        <defs>
+          <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3285ed" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#3285ed" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <line x1="0" y1="10" x2="600" y2="10" class="grid-line" />
+        <line x1="0" y1="55" x2="600" y2="55" class="grid-line" />
+        <line x1="0" y1="100" x2="600" y2="100" class="grid-line" />
+        <line x1="0" y1="145" x2="600" y2="145" class="grid-line" />
+        <line x1="0" y1="190" x2="600" y2="190" class="grid-line" />
+
+        <polygon
+          [attr.points]="'0,190 ' + currentData.revenuePoints + ' 600,190'"
+          class="revenue-area"
+        />
+
+        <polyline
+          [attr.points]="currentData.orderPoints"
+          class="orders-line"
+        />
+
+        <polyline
+          [attr.points]="currentData.revenuePoints"
+          class="revenue-line"
+        />
+
+        <circle cx="300" cy="75" r="4" class="chart-point" />
+        <circle cx="500" cy="45" r="4" class="chart-point" />
+        <circle cx="600" cy="55" r="4" class="chart-point" />
+
+      </svg>
+
+      <div class="x-axis">
+        <span *ngFor="let label of currentData.labels">
+          {{ label }}
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="chart-legend">
+    <div class="legend-item">
+      <span class="legend-dot revenue-dot"></span>
+      Revenue
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot orders-dot"></span>
+      Orders
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,41 @@
+
+<div class="dashboard-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="dashboard-main">
+
+    <app-topbar></app-topbar>
+
+    <section class="dashboard-content">
+
+      <div class="page-heading">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back! Here's what's happening with your business.</p>
+        </div>
+      </div>
+
+      <app-dashboard-filters (dateRangeChange)="onDateRangeChange($event)">
+      </app-dashboard-filters>
+
+      <section class="stats-grid">
+        <app-stat-card *ngFor="let card of statCards" [title]="card.title" [value]="card.value" [change]="card.change"
+          [description]="card.description" [icon]="card.icon" [trend]="card.trend" [iconClass]="card.iconClass">
+        </app-stat-card>
+      </section>
+
+      <section class="charts-grid">
+        <app-revenue-chart></app-revenue-chart>
+        <app-category-sales></app-category-sales>
+      </section>
+
+      <section class="orders-section">
+        <app-recent-orders></app-recent-orders>
+      </section>
+
+    </section>
+
+  </main>
+
+</div>
