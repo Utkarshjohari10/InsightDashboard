@@ -8,6 +8,12 @@ jobs:
   generate-migration:
     runs-on: windows-latest
 
+    env:
+      ConnectionStrings__DefaultConnection: "Server=localhost;Database=InsightDashboardDb;Trusted_Connection=True;TrustServerCertificate=True"
+      Jwt__Key: "Temporary-Migration-Key-Only-Not-For-Production-123456"
+      Jwt__Issuer: "InsightDashboard-Migration"
+      Jwt__Audience: "InsightDashboard-Migration"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
