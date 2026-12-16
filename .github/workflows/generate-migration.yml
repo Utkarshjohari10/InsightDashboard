@@ -1,0 +1,42 @@
+
+name: Generate EF Core Migration
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-migration:
+    runs-on: windows-latest
+
+    env:
+      ConnectionStrings__DefaultConnection: "Server=localhost;Database=InsightDashboardDb;Trusted_Connection=True;TrustServerCertificate=True"
+      Jwt__Key: "Temporary-Migration-Key-Only-Not-For-Production-123456"
+      Jwt__Issuer: "InsightDashboard-Migration"
+      Jwt__Audience: "InsightDashboard-Migration"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore backend
+        working-directory: SystemApi
+        run: dotnet restore
+
+      - name: Install EF Core tools
+        run: dotnet tool install --global dotnet-ef --version 10.0.16
+
+      - name: Generate InitialCreate migration
+        working-directory: SystemApi
+        run: dotnet ef migrations add InitialCreate
+
+      - name: Upload migration files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ef-core-migration
+          path: SystemApi/Migrations/
+          if-no-files-found: error
