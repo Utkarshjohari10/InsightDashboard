@@ -30,9 +30,16 @@ jobs:
       - name: Install EF Core tools
         run: dotnet tool install --global dotnet-ef --version 10.0.16
 
-      - name: Generate InitialCreate migration
+      - name: Generate SQL migration script
         working-directory: SystemApi
-        run: dotnet ef migrations add InitialCreate
+        run: dotnet ef migrations script --idempotent --output migration.sql
+
+      - name: Upload SQL migration script
+        uses: actions/upload-artifact@v4
+        with:
+          name: ef-core-sql-script
+          path: SystemApi/migration.sql
+          if-no-files-found: error
 
       - name: Upload migration files
         uses: actions/upload-artifact@v4
